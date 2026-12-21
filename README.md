@@ -8,13 +8,13 @@ The same things are selected in every picture: the symmetry symbol on the left, 
 
 | Without ClearSketch | With ClearSketch |
 |---|---|
-| ![FreeCAD's theme: selected symbols only change color](images/freecad-without.png) | ![FreeCAD's theme with ClearSketch: selected symbols have a black box](images/freecad-with.png) |
+| ![FreeCAD's theme: selected symbols only change color](images/freecad-without.png) | ![FreeCAD's theme with ClearSketch: selected symbols have a box](images/freecad-with.png) |
 
 **With the [CalmDark](https://github.com/ThinkWithPbody/CalmDark) theme**
 
 | Without ClearSketch | With ClearSketch |
 |---|---|
-| ![CalmDark: selected symbols only change color](images/calmdark-without.png) | ![CalmDark with ClearSketch: selected symbols have a black box](images/calmdark-with.png) |
+| ![CalmDark: selected symbols only change color](images/calmdark-without.png) | ![CalmDark with ClearSketch: selected symbols have a box](images/calmdark-with.png) |
 
 ![A whole sketch with ClearSketch and CalmDark](images/window.png)
 
@@ -28,7 +28,7 @@ The same things are selected in every picture: the symmetry symbol on the left, 
 
 | In FreeCAD | With ClearSketch |
 |---|---|
-| Hard to see which constraint is selected | Selected symbols get a black box |
+| Hard to see which constraint is selected | Selected symbols get a box |
 | Thick, blurry symbols with numbers beside them | Thin, sharp symbols without numbers |
 | Names in small, bold, lowered text | Names in line with the symbol, and inside the box when selected |
 | Every click adds to the selection | A click selects only what you clicked. Hold **Shift** or **Ctrl** to add. |
@@ -60,7 +60,8 @@ Open **Edit → Preferences**, and in the list on the left **Sketcher → ClearS
 |---|---|---|---|
 | **A click selects only what you click** | Hold **Shift** or **Ctrl** to select more | Every click adds to the selection | right away |
 | **Hovering lights up what belongs together** | Over a constraint: its lines and points. Over a line or point: its constraints. | Only the thing under the mouse lights up | right away |
-| **Black box behind selected symbols** | Makes selected constraints easy to spot | Selected symbols only change color | right away |
+| **Box behind selected symbols** | Makes selected constraints easy to spot | Selected symbols only change color | right away |
+| **Opacity of the box** | 20 % at first. Higher makes selected symbols stand out more: in a dark theme such as CalmDark, try 80 to 100 %. | | right away |
 | **Thin symbols without numbers** | Draws sharper symbols, without outline or numbers | FreeCAD's own symbols | after a restart |
 | **Symmetry symbols can be clicked** | Works around FreeCAD 26.3 (see [above](#the-symmetry-symbol)). Switch it off if a later version can do this itself. | ClearSketch leaves symmetry symbols alone | in the next sketch you open |
 

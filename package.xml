@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>ClearSketch</name>
-  <description>Makes FreeCAD's Sketcher easier to read and select in: thin, sharp constraint symbols without numbers, a black box behind selected constraints, a plain click that selects only one thing, symmetry constraints you can click, and hovering that shows which lines and constraints belong together. Each can be switched off.</description>
-  <version>1.1.0</version>
+  <description>Makes FreeCAD's Sketcher easier to read and select in: thin, sharp constraint symbols without numbers, a box behind selected constraints, a plain click that selects only one thing, symmetry constraints you can click, and hovering that shows which lines and constraints belong together. Each can be switched off.</description>
+  <version>1.1.1</version>
   <date>2026-12-21</date>
   <maintainer email="51525460+ThinkWithPbody@users.noreply.github.com">ThinkWithPbody</maintainer>
   <license file="LICENSE">LGPL-2.1-or-later</license>

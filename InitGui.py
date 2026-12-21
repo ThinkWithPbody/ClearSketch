@@ -1,6 +1,6 @@
 # ClearSketch: five changes to FreeCAD's sketch mode.
 # 1. A plain click selects only what you click. Hold Shift (or Ctrl) to add. Drawing and constraint tools work as before.
-# 2. A selected constraint symbol gets a black box, because a thin orange dash is easy to miss. The boxes lie on top of the
+# 2. A selected constraint symbol gets a black box, see-through at first, because a thin orange dash is easy to miss. The boxes lie on top of the
 #    lines and under all symbols, so a box never hides another symbol.
 # 3. Constraint symbols are drawn thinner and sharper, without the black outline and without the numbers. A name you typed stays, a bit smaller.
 #    Their size: Preferences > Sketcher > Display > "Constraint symbol size", rounded so that every stroke is a whole number of pixels wide.
@@ -62,14 +62,14 @@ def clear_sketch():                                                   # everythi
         finally: now["busy"] = False
 
     def draw():
-        ids = {int(n[10:]) - 1 for n in selected() if re.fullmatch(r"Constraint\d+", n)}; drawn = {}; boxed = {}; constraints = None; now["symmetry"] = []; related = light(ids)
+        ids = {int(n[10:]) - 1 for n in selected() if re.fullmatch(r"Constraint\d+", n)}; drawn = {}; boxed = {}; constraints = None; now["symmetry"] = []; related = light(ids); solid_box = mine.GetInt("BoxOpacity", 20) * mine.GetBool("Boxes", True)
         for i in range(now["group"].getNumChildren()):
             part = now["group"].getChild(i)
             if part.getNumChildren() == 4 and part.getChild(0).isOfType(coin.SoType.fromName("SoDatumLabel")) and now["repair"]: now["symmetry"].append(clickable(part))
             kids = [part.getChild(k) for k in range(part.getNumChildren())]
             for k, (image, info) in enumerate(zip(kids, kids[1:])):
                 if not (image.isOfType(coin.SoImage.getClassTypeId()) and info.isOfType(coin.SoInfo.getClassTypeId())): continue
-                held = [int(n) for n in info.string.getValue().getString().split(",") if n.strip().isdigit()]; state = lambda: (image.getNodeId(), ids & set(held), related & set(held))
+                held = [int(n) for n in info.string.getValue().getString().split(",") if n.strip().isdigit()]; state = lambda: (image.getNodeId(), ids & set(held), related & set(held), solid_box)
                 if now["drawn"].get((i, k)) == state():
                     if (i, k) in now["boxed"]: boxed[i, k] = now["boxed"][i, k]
                 elif (a := read(image)) is not None:
@@ -79,7 +79,7 @@ def clear_sketch():                                                   # everythi
                     elif len(these) == 1 and these[0].Type == "Symmetric" and "Symmetric" in now["icons"] and not these[0].Name: a = smooth(a, these[0])
                     elif len(these) == 1 and these[0].Name: a = named(a, these[0])
                     elif not any(c.Name for c in these): a = without_numbers(a, rows=len({c.Type for c in these}))
-                    if ids & set(held) and mine.GetBool("Boxes", True): boxed[i, k] = as_text(boxes(a, len(these) == 1, bool(these[0].Name) or not now["thin"]))
+                    if ids & set(held) and solid_box: boxed[i, k] = as_text(solid_box / 100 * boxes(a, len(these) == 1, bool(these[0].Name) or not now["thin"]))
                     if related & set(held): a = lit(a, these, [n in related for n in held if n < len(constraints)])
                     if a is not before: image.image.set(as_text(a))
                 drawn[i, k] = state(); lift(kids[k - 1], CHOSEN if ids & set(held) else SYMBOL)
@@ -99,7 +99,12 @@ def clear_sketch():                                                   # everythi
     # ---- hovering
     def touched(*_):
         """At once when FreeCAD draws something. It does so for each new thing under the mouse, but forgets to say when there is nothing: then the mouse moved and no name came."""
-        if now["moved"] and not now["busy"]: now["over"] = set()
+        if now["moved"] and not now["busy"]: now["over"] = set(); left.start()
+
+    def forget():
+        """FreeCAD still remembers what was under the mouse, and would not report the same thing again."""
+        if now["sketch"] and not now["over"] and not QtWidgets.QApplication.mouseButtons(): Gui.Selection.clearPreselection()
+    left = QtCore.QTimer(); left.setSingleShot(True); left.timeout.connect(forget)
 
     def light(chosen):
         """Lights up the lines and points of a symbol or a dimension. For a line or a point, gives the numbers of its constraints and lights up the dimensions among them."""
