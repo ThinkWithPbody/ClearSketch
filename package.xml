@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>ClearSketch</name>
+  <description>Makes FreeCAD's Sketcher easier to read and select in: thin, sharp constraint symbols without numbers, a black box behind selected constraints, a plain click that selects only one thing, and symmetry constraints you can click.</description>
+  <version>1.0.0</version>
+  <date>2026-12-21</date>
+  <maintainer email="51525460+ThinkWithPbody@users.noreply.github.com">ThinkWithPbody</maintainer>
+  <license file="LICENSE">LGPL-2.1-or-later</license>
+  <url type="repository" branch="main">https://github.com/ThinkWithPbody/ClearSketch</url>
+  <url type="readme">https://github.com/ThinkWithPbody/ClearSketch/raw/main/README.md</url>
+  <url type="bugtracker">https://github.com/ThinkWithPbody/ClearSketch/issues</url>
+  <icon>icon.svg</icon>
+  <freecadmin>26.3.0</freecadmin>
+  <tag>sketcher</tag>
+  <tag>constraints</tag>
+  <tag>selection</tag>
+  <tag>visibility</tag>
+  <tag>icons</tag>
+  <tag>ui</tag>
+  <tag>usability</tag>
+  <content>
+    <other>
+      <name>ClearSketch</name>
+      <subdirectory>./</subdirectory>
+    </other>
+  </content>
+</package>
