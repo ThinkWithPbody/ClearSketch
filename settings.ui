@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ClearSketchSettings</class>
+ <widget class="QWidget" name="ClearSketchSettings">
+  <property name="windowTitle"><string>ClearSketch</string></property>
+  <layout class="QVBoxLayout" name="all">
+   <item>
+    <widget class="QGroupBox" name="group">
+     <property name="title"><string>ClearSketch</string></property>
+     <layout class="QVBoxLayout" name="list">
+      <item><widget class="Gui::PrefCheckBox" name="click">
+       <property name="text"><string>A click selects only what you click</string></property>
+       <property name="toolTip"><string>Hold Shift or Ctrl to add. Off: every click adds, as in plain FreeCAD.</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="prefEntry" stdset="0"><cstring>Click</cstring></property>
+       <property name="prefPath" stdset="0"><cstring>Mod/ClearSketch</cstring></property>
+      </widget></item>
+      <item><widget class="Gui::PrefCheckBox" name="hover">
+       <property name="text"><string>Hovering lights up what belongs together</string></property>
+       <property name="toolTip"><string>Over a constraint: its lines and points. Over a line or point: its constraints.</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="prefEntry" stdset="0"><cstring>Hover</cstring></property>
+       <property name="prefPath" stdset="0"><cstring>Mod/ClearSketch</cstring></property>
+      </widget></item>
+      <item><widget class="Gui::PrefCheckBox" name="boxes">
+       <property name="text"><string>Black box behind selected symbols</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="prefEntry" stdset="0"><cstring>Boxes</cstring></property>
+       <property name="prefPath" stdset="0"><cstring>Mod/ClearSketch</cstring></property>
+      </widget></item>
+      <item><widget class="Gui::PrefCheckBox" name="symbols">
+       <property name="text"><string>Thin symbols without numbers</string></property>
+       <property name="toolTip"><string>Restart FreeCAD after changing this.</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="prefEntry" stdset="0"><cstring>Symbols</cstring></property>
+       <property name="prefPath" stdset="0"><cstring>Mod/ClearSketch</cstring></property>
+      </widget></item>
+      <item><widget class="Gui::PrefCheckBox" name="symmetry">
+       <property name="text"><string>Symmetry symbols can be clicked</string></property>
+       <property name="toolTip"><string>Repairs FreeCAD 26.3. Switch it off if a later version can do this itself. Used from the next sketch you open.</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="prefEntry" stdset="0"><cstring>Symmetry</cstring></property>
+       <property name="prefPath" stdset="0"><cstring>Mod/ClearSketch</cstring></property>
+      </widget></item>
+     </layout>
+    </widget>
+   </item>
+   <item><spacer name="rest"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+  </layout>
+ </widget>
+</ui>
